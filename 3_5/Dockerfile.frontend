@@ -8,11 +8,13 @@ RUN curl -sL https://deb.nodesource.com/setup_16.x | bash
 
 RUN apt install -y nodejs
 
-WORKDIR /usr/app
+WORKDIR /app
 
 COPY code/example-frontend .
 
 RUN npm install
+
+ENV REACT_APP_BACKEND_URL="http://localhost:8080"
 
 RUN npm run build
 
@@ -23,5 +25,6 @@ RUN useradd -m frontenduser
 RUN chown frontenduser .
 
 USER frontenduser
+
 
 CMD ["serve", "-s", "-l", "5001", "build"]
