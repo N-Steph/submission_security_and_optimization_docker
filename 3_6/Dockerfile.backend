@@ -1,0 +1,16 @@
+FROM golang:1.16-alpine
+
+EXPOSE 8080
+
+WORKDIR /app
+
+COPY code/example-backend .
+
+ENV REQUEST_ORIGIN="http://localhost:5001" PORT=8080
+
+RUN go build && adduser -D backenduser && chown backenduser .
+
+USER backenduser
+
+CMD ["./server"]
+
